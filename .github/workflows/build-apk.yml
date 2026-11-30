@@ -22,6 +22,7 @@ jobs:
         run: flutter create --platforms=android --org app.nour.english --project-name nour_english --no-overwrite .
       - name: Apply app Android config
         run: |
+          rm -f test/widget_test.dart
           cp android_overlay/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
           cp android_overlay/build.gradle.kts android/app/build.gradle.kts
           cp android_overlay/gradle.properties android/gradle.properties
