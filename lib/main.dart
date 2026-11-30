@@ -89,130 +89,183 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  // 'home' or 'lessons'. Other drawer entries open their own screens.
+  String section = 'home';
+
+  void _open(Widget screen) {
+    Navigator.of(context).pop(); // close the drawer
+    Navigator.of(context).push(MaterialPageRoute(builder: (_) => screen));
+  }
+
+  void _show(String s) {
+    Navigator.of(context).pop();
+    setState(() => section = s);
+  }
+
+  Widget _drawerItem(IconData icon, String label, VoidCallback onTap,
+          {bool selected = false}) =>
+      ListTile(
+        leading: Icon(icon, color: selected ? teal : ink),
+        title: Text(label,
+            style: TextStyle(
+                fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                color: selected ? teal : ink)),
+        selected: selected,
+        selectedTileColor: teal.withValues(alpha: 0.10),
+        onTap: onTap,
+      );
+
+  Widget _drawer(Progress p) => Drawer(
+        backgroundColor: sand,
+        child: SafeArea(
+          child: ListView(padding: EdgeInsets.zero, children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 20, 16, 12),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                const Text('إنجليزي نور',
+                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: ink)),
+                const SizedBox(height: 4),
+                Text('مستواك: ${levelName(p.level)}',
+                    style: const TextStyle(fontSize: 14, color: Colors.black54)),
+              ]),
+            ),
+            const Divider(),
+            _drawerItem(Icons.home_rounded, 'الرئيسية', () => _show('home'),
+                selected: section == 'home'),
+            _drawerItem(Icons.menu_book_rounded, 'الدروس', () => _show('lessons'),
+                selected: section == 'lessons'),
+            const Divider(),
+            _drawerItem(Icons.refresh_rounded, 'المراجعة',
+                () => _open(const ReviewScreen())),
+            _drawerItem(Icons.bookmark_rounded, 'بنك الكلمات',
+                () => _open(const VocabBankScreen())),
+            _drawerItem(Icons.mic_rounded, 'الكلام', () => _open(const SpeakScreen())),
+            _drawerItem(Icons.smart_toy_rounded, 'محادثة AI',
+                () => _open(const AiChatScreen())),
+            const Divider(),
+            _drawerItem(Icons.fact_check_rounded, 'اختبار المستوى',
+                () => _open(const AssessmentScreen())),
+          ]),
+        ),
+      );
+
+  Widget _homeBody(Progress p) {
+    final next = nextUnit(p);
+    Unit? firstOpen;
+    for (final u in units) {
+      if (!p.done.contains(u.id)) {
+        firstOpen = u;
+        break;
+      }
+    }
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        const Text('أهلاً يا نور 👋',
+            style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: ink)),
+        const SizedBox(height: 4),
+        Text('مستواك: ${levelName(p.level)}',
+            style: const TextStyle(fontSize: 15, color: ink)),
+        const SizedBox(height: 12),
+        Row(children: [
+          _statChip('🔥 ${p.streak}', 'يوم متواصل'),
+          _statChip('\u2066${p.done.length} / ${units.length}\u2069', 'درس مكتمل'),
+          _statChip('${p.mistakes.length}', 'خطأ للمراجعة'),
+        ]),
+        const SizedBox(height: 16),
+        if (next != null)
+          FilledButton.icon(
+            style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(52),
+                textStyle: const TextStyle(
+                    fontSize: 17,
+                    fontFamily: 'Roboto',
+                    fontFamilyFallback: ['NotoNaskh', 'Roboto'])),
+            onPressed: () => Navigator.of(context)
+                .push(MaterialPageRoute(builder: (_) => UnitScreen(unit: next))),
+            icon: const Icon(Icons.play_arrow_rounded),
+            label: Text('كمّل: ${next.titleAr}'),
+          )
+        else
+          const Card(
+            child: Padding(
+              padding: EdgeInsets.all(16),
+              child: Text('ماشاء الله، خلصت كل الدروس المتاحة 👏 راجع أخطاءك وكلماتك كل يوم.'),
+            ),
+          ),
+        if (next != null && firstOpen != null && firstOpen.id != next.id) ...[
+          const SizedBox(height: 8),
+          OutlinedButton(
+            onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => UnitScreen(unit: firstOpen!))),
+            child: Text('أو ابدأ من أول درس: ${firstOpen.titleAr}'),
+          ),
+        ],
+        const SizedBox(height: 16),
+        const Text('القائمة الجانبية (☰ فوق) فيها كل الأقسام: الدروس، المراجعة، بنك الكلمات، الكلام، المحادثة، واختبار المستوى.',
+            style: TextStyle(fontSize: 13, color: Colors.black54)),
+      ],
+    );
+  }
+
+  Widget _unitCard(Progress p, Unit u) => Card(
+        child: ListTile(
+          leading: Icon(
+            p.done.contains(u.id) ? Icons.check_circle_rounded : Icons.circle_outlined,
+            color: p.done.contains(u.id) ? teal : Colors.grey,
+          ),
+          title: Text(u.titleAr, style: const TextStyle(fontWeight: FontWeight.w600)),
+          subtitle: Text(u.titleEn,
+              textDirection: TextDirection.ltr, textAlign: TextAlign.right),
+          trailing: p.best[u.id] != null
+              ? Text('${p.best[u.id]}%',
+                  style: const TextStyle(color: teal, fontWeight: FontWeight.w700))
+              : null,
+          onTap: () => Navigator.of(context)
+              .push(MaterialPageRoute(builder: (_) => UnitScreen(unit: u))),
+        ),
+      );
+
+  String _lvlName(String l) => l == 'A' ? 'مبتدئ' : l == 'B' ? 'متوسط' : 'متقدم';
+
+  // The user's own level is shown in full as one list; the other levels sit
+  // below as collapsed groups so they stay reachable.
+  Widget _lessonsBody(Progress p) {
+    final mine = p.level.isEmpty ? 'A' : p.level;
+    final others = ['A', 'B', 'C'].where((l) => l != mine);
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(bottom: 4),
+          child: Text('مستواك: ${_lvlName(mine)}',
+              style: const TextStyle(
+                  fontSize: 16, fontWeight: FontWeight.w700, color: ink)),
+        ),
+        for (final u in units.where((u) => u.level == mine)) _unitCard(p, u),
+        const SizedBox(height: 12),
+        for (final l in others)
+          Card(
+            child: ExpansionTile(
+              title: Text('مستوى ${_lvlName(l)}',
+                  style: const TextStyle(fontWeight: FontWeight.w700)),
+              children: [for (final u in units.where((u) => u.level == l)) _unitCard(p, u)],
+            ),
+          ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final p = Progress.instance;
     return AnimatedBuilder(
       animation: p,
-      builder: (ctx, _) {
-        final next = nextUnit(p);
-        return Scaffold(
-          appBar: AppBar(title: const Text('إنجليزي نور')),
-          body: ListView(
-            padding: const EdgeInsets.all(16),
-            children: [
-              const Text('أهلاً يا نور 👋',
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: ink)),
-              const SizedBox(height: 4),
-              Text('مستواك: ${levelName(p.level)}',
-                  style: const TextStyle(fontSize: 15, color: ink)),
-              TextButton(
-                onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const AssessmentScreen())),
-                child: const Text('إعادة اختبار المستوى'),
-              ),
-              const SizedBox(height: 8),
-              Row(children: [
-                _statChip('🔥 ${p.streak}', 'يوم متواصل'),
-                _statChip('\u2066${p.done.length} / ${units.length}\u2069', 'درس مكتمل'),
-                _statChip('${p.mistakes.length}', 'خطأ للمراجعة'),
-              ]),
-              const SizedBox(height: 16),
-              if (next != null)
-                FilledButton.icon(
-                  style: FilledButton.styleFrom(
-                      minimumSize: const Size.fromHeight(52),
-                      textStyle: const TextStyle(fontSize: 17, fontFamily: 'Roboto', fontFamilyFallback: ['NotoNaskh', 'Roboto'])),
-                  onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => UnitScreen(unit: next))),
-                  icon: const Icon(Icons.play_arrow_rounded),
-                  label: Text('كمّل: ${next.titleAr}'),
-                )
-              else
-                const Card(
-                  child: Padding(
-                    padding: EdgeInsets.all(16),
-                    child: Text('ماشاء الله، خلصت كل الدروس المتاحة 👏 راجع أخطاءك وكلماتك كل يوم.'),
-                  ),
-                ),
-              const SizedBox(height: 12),
-              SizedBox(
-                width: double.infinity,
-                child: OutlinedButton.icon(
-                  onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => const AiChatScreen())),
-                  icon: const Icon(Icons.smart_toy_rounded),
-                  label: const Text('محادثة إنجليزي بالذكاء الاصطناعي'),
-                ),
-              ),
-              const SizedBox(height: 12),
-              Row(children: [
-                Expanded(
-                    child: OutlinedButton.icon(
-                  onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => const ReviewScreen())),
-                  icon: const Icon(Icons.refresh_rounded),
-                  label: const Text('المراجعة'),
-                )),
-                const SizedBox(width: 8),
-                Expanded(
-                    child: OutlinedButton.icon(
-                  onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => const VocabBankScreen())),
-                  icon: const Icon(Icons.bookmark_rounded),
-                  label: const Text('بنك الكلمات'),
-                )),
-                const SizedBox(width: 8),
-                Expanded(
-                    child: OutlinedButton.icon(
-                  onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => const SpeakScreen())),
-                  icon: const Icon(Icons.mic_rounded),
-                  label: const Text('الكلام'),
-                )),
-              ]),
-              const SizedBox(height: 20),
-              for (final lvl in ['A', 'B', 'C']) ...[
-                Padding(
-                  padding: const EdgeInsets.only(top: 12, bottom: 4),
-                  child: Text(
-                      lvl == 'A' ? 'مبتدئ' : lvl == 'B' ? 'متوسط' : 'متقدم',
-                      style: const TextStyle(
-                          fontSize: 16, fontWeight: FontWeight.w700, color: ink)),
-                ),
-                for (final u in units.where((u) => u.level == lvl))
-                  Card(
-                    child: ListTile(
-                      leading: Icon(
-                        p.done.contains(u.id)
-                            ? Icons.check_circle_rounded
-                            : Icons.circle_outlined,
-                        color: p.done.contains(u.id) ? teal : Colors.grey,
-                      ),
-                      title: Text(u.titleAr,
-                          style: const TextStyle(fontWeight: FontWeight.w600)),
-                      subtitle: Text(u.titleEn,
-                          textDirection: TextDirection.ltr,
-                          textAlign: TextAlign.right),
-                      trailing: p.best[u.id] != null
-                          ? Text('${p.best[u.id]}%',
-                              style: const TextStyle(color: teal, fontWeight: FontWeight.w700))
-                          : null,
-                      onTap: () => Navigator.of(context).push(
-                          MaterialPageRoute(builder: (_) => UnitScreen(unit: u))),
-                    ),
-                  ),
-              ],
-              const SizedBox(height: 16),
-              const Text(
-                'النسخة الأولى: 12 درسًا كاملًا. تقدّمك وستريك محفوظين على الموبايل ده.',
-                style: TextStyle(fontSize: 12, color: Colors.black54),
-                textAlign: TextAlign.center,
-              ),
-            ],
-          ),
-        );
-      },
+      builder: (ctx, _) => Scaffold(
+        appBar: AppBar(title: Text(section == 'lessons' ? 'الدروس' : 'إنجليزي نور')),
+        drawer: _drawer(p),
+        body: section == 'lessons' ? _lessonsBody(p) : _homeBody(p),
+      ),
     );
   }
 
