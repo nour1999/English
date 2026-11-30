@@ -11,7 +11,7 @@ void main() {
       (tester) async {
     SharedPreferences.setMockInitialValues({
       'nour_eng_v1':
-          '{"level":"A","assessed":true,"done":[],"mistakes":[],"saved":[],"streak":0,"lastDay":"","best":{}}'
+          '{"level":"A1","assessed":true,"done":[],"mistakes":[],"saved":[],"streak":0,"lastDay":"","best":{}}'
     });
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1.0;

@@ -3,10 +3,11 @@ import 'package:nour_english/models.dart';
 import 'package:nour_english/data_a.dart';
 import 'package:nour_english/data_b.dart';
 import 'package:nour_english/data_c.dart';
+import 'package:nour_english/data_new.dart';
 import 'package:nour_english/data_assess.dart';
 
 void main() {
-  final units = <Unit>[...unitsA, ...unitsB, ...unitsC];
+  final units = <Unit>[...unitsA, ...unitsB, ...unitsC, ...unitsNew];
 
   test('assessment has 12 questions with valid answers', () {
     expect(assessmentQs.length, 12);
@@ -17,9 +18,9 @@ void main() {
           reason: '${q.id} answer not in choices');
     }
     // Band logic sanity.
-    expect(levelFromAnswers(List.filled(12, true)), 'C');
-    expect(levelFromAnswers(List.filled(12, false)), 'A');
-    expect(levelFromAnswers([false, false, false, false, true, true, true, true, false, false, false, false]), 'B');
+    expect(levelFromAnswers(List.filled(12, true)), 'B2');
+    expect(levelFromAnswers(List.filled(12, false)), 'A1');
+    expect(levelFromAnswers([false, false, false, false, true, true, true, true, false, false, false, false]), 'B1');
   });
 
   test('all question ids are unique across the app', () {
@@ -36,7 +37,8 @@ void main() {
   });
 
   test('every unit is complete and every question is answerable', () {
-    expect(units.length, 12);
+    expect(units.length, greaterThanOrEqualTo(12));
+    expect(units.map((u) => u.id).toSet().length, units.length);
     for (final u in units) {
       expect(u.vocab.length, 8, reason: u.id);
       expect(u.grammar.examples.length, greaterThanOrEqualTo(3), reason: u.id);

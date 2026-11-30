@@ -40,10 +40,10 @@ void main() {
       await tester.tap(find.text(i + 1 == assessmentQs.length ? 'النتيجة' : 'السؤال اللي بعده'));
       await tester.pumpAndSettle();
     }
-    expect(find.text('مستواك المبدئي: متقدم'), findsOneWidget);
+    expect(find.text('مستواك المبدئي: \u2066B2\u2069 · فوق المتوسط'), findsOneWidget);
     await tester.tap(find.text('يلا نبدأ'));
     await tester.pumpAndSettle();
-    expect(find.text('مستواك: متقدم'), findsOneWidget);
+    expect(find.text('مستواك: \u2066B2\u2069 · فوق المتوسط'), findsOneWidget);
     expect(find.text('أهلاً يا نور 👋'), findsOneWidget);
     // Home golden dropped: home layout changed to a drawer layout.
     // Fresh install: completing only the placement quiz must NOT earn a streak.
@@ -54,12 +54,12 @@ void main() {
       (tester) async {
     SharedPreferences.setMockInitialValues({
       'nour_eng_v1':
-          '{"level":"A","assessed":true,"done":[],"mistakes":[],"saved":[],"streak":0,"lastDay":"","best":{}}'
+          '{"level":"A1","assessed":true,"done":[],"mistakes":[],"saved":[],"streak":0,"lastDay":"","best":{}}'
     });
     await phoneSize(tester);
     await tester.pumpWidget(const NourEnglishApp());
     await tester.pumpAndSettle();
-    expect(find.text('مستواك: مبتدئ'), findsOneWidget);
+    expect(find.text('مستواك: \u2066A1\u2069 · مبتدئ'), findsOneWidget);
     // Streak is zero before any completed activity.
     expect(find.text('🔥 0'), findsOneWidget);
 
@@ -108,12 +108,12 @@ void main() {
       (tester) async {
     SharedPreferences.setMockInitialValues({
       'nour_eng_v1':
-          '{"level":"B","assessed":true,"done":["A1"],"mistakes":["A2q1"],"saved":["A1:hello"],"streak":2,"lastDay":"2026-11-22","best":{"A1":83}}'
+          '{"level":"B1","assessed":true,"done":["A1"],"mistakes":["A2q1"],"saved":["A1:hello"],"streak":2,"lastDay":"2026-11-22","best":{"A1":83}}'
     });
     await phoneSize(tester);
     await tester.pumpWidget(const NourEnglishApp());
     await tester.pumpAndSettle();
-    expect(find.text('مستواك: متوسط'), findsOneWidget);
+    expect(find.text('مستواك: \u2066B1\u2069 · متوسط'), findsOneWidget);
     expect(find.text('🔥 2'), findsOneWidget);
     expect(find.text('1'), findsWidgets); // one mistake
 
