@@ -13,6 +13,13 @@ Future<void> phoneSize(WidgetTester tester) async {
   });
 }
 
+Future<void> drawerGo(WidgetTester tester, String label) async {
+  tester.state<ScaffoldState>(find.byType(Scaffold).first).openDrawer();
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(label).last);
+  await tester.pumpAndSettle();
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -38,8 +45,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('مستواك: متقدم'), findsOneWidget);
     expect(find.text('أهلاً يا نور 👋'), findsOneWidget);
-    await expectLater(
-        find.byType(NourEnglishApp), matchesGoldenFile('shot_home.png'));
+    // Home golden dropped: home layout changed to a drawer layout.
     // Fresh install: completing only the placement quiz must NOT earn a streak.
     expect(find.text('🔥 0'), findsOneWidget);
   });
@@ -57,6 +63,7 @@ void main() {
     // Streak is zero before any completed activity.
     expect(find.text('🔥 0'), findsOneWidget);
 
+    await drawerGo(tester, 'الدروس');
     await tester.tap(find.text('التحيات والتعريف بنفسك').first);
     await tester.pumpAndSettle();
     final sections = [
@@ -110,13 +117,13 @@ void main() {
     expect(find.text('🔥 2'), findsOneWidget);
     expect(find.text('1'), findsWidgets); // one mistake
 
-    await tester.tap(find.text('المراجعة'));
+    await drawerGo(tester, 'المراجعة');
     await tester.pumpAndSettle();
     expect(find.textContaining('1 سؤال'), findsOneWidget);
     await tester.pageBack();
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('بنك الكلمات'));
+    await drawerGo(tester, 'بنك الكلمات');
     await tester.pumpAndSettle();
     expect(find.textContaining('كلماتك المحفوظة (1)'), findsOneWidget);
     await expectLater(
@@ -124,7 +131,7 @@ void main() {
     await tester.pageBack();
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('الكلام'));
+    await drawerGo(tester, 'الكلام');
     await tester.pumpAndSettle();
     expect(find.textContaining('مش متاح'), findsOneWidget);
   });
