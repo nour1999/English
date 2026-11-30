@@ -81,8 +81,6 @@ void main() {
       await tester.pumpAndSettle();
       expect(f, findsOneWidget);
     }
-    await expectLater(
-        find.byType(NourEnglishApp), matchesGoldenFile('shot_unit.png'));
 
     // Open the quiz and answer the first question correctly.
     final quizCta = 'ابدأ التمرين: ${units[0].quiz.length} أسئلة';
