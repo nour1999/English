@@ -14,7 +14,7 @@ class UnitScreen extends StatelessWidget {
     return AnimatedBuilder(
       animation: p,
       builder: (ctx, _) => Scaffold(
-        appBar: AppBar(title: Text('${unit.id} · ${unit.titleAr}')),
+        appBar: AppBar(title: Text(unit.titleAr)),
         body: ListView(
           padding: const EdgeInsets.all(16),
           children: [

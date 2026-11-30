@@ -2,7 +2,7 @@ import 'models.dart';
 
 const unitsC = <Unit>[
   Unit(
-    id: 'C1', level: 'C', titleAr: 'الأخبار والتجارب', titleEn: 'News and experiences',
+    id: 'C1', level: 'B2', titleAr: 'الأخبار والتجارب', titleEn: 'News and experiences',
     vocab: [
       Vocab('news', 'أخبار', 'I have good news for you.'),
       Vocab('happen', 'يحصل', 'What happened yesterday?'),
@@ -56,7 +56,7 @@ const unitsC = <Unit>[
     speak: ['I have never seen snow.', 'Have you ever been to Luxor?', 'She has just arrived.'],
   ),
   Unit(
-    id: 'C2', level: 'C', titleAr: 'مشاكل وحلول ونصايح', titleEn: 'Problems and advice',
+    id: 'C2', level: 'B2', titleAr: 'مشاكل وحلول ونصايح', titleEn: 'Problems and advice',
     vocab: [
       Vocab('problem', 'مشكلة', 'We have a small problem.'),
       Vocab('solve', 'يحل', 'We solved the problem together.'),
@@ -111,7 +111,7 @@ const unitsC = <Unit>[
     speak: ['If it rains, we will stay home.', 'If I were you, I would practise every day.', 'Can I give you some advice?'],
   ),
   Unit(
-    id: 'C3', level: 'C', titleAr: 'الإنجليزي الرسمي', titleEn: 'Formal English',
+    id: 'C3', level: 'B2', titleAr: 'الإنجليزي الرسمي', titleEn: 'Formal English',
     vocab: [
       Vocab('request', 'طلب (رسمي)', 'We received your request.'),
       Vocab('require', 'يتطلب', 'This job requires experience.'),
@@ -166,7 +166,7 @@ const unitsC = <Unit>[
     speak: ['How can I assist you?', 'I would like to confirm my reservation, please.', 'We apologize for the delay.'],
   ),
   Unit(
-    id: 'C4', level: 'C', titleAr: 'نقل الكلام', titleEn: 'Reported speech',
+    id: 'C4', level: 'B2', titleAr: 'نقل الكلام', titleEn: 'Reported speech',
     vocab: [
       Vocab('said', 'قال', 'He said he was tired.'),
       Vocab('told', 'قال لـ / أخبر', 'She told me to wait.'),

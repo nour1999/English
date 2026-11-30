@@ -79,11 +79,20 @@ class _AiChatScreenState extends State<AiChatScreen> {
     });
   }
 
+  static const _guide = {
+    'A1': 'Use very short, simple sentences and the most common 500 words. Present simple mostly. Speak slowly and ask easy questions.',
+    'A2': 'Use simple sentences and everyday words. Present, past and going to. Ask about daily life, family, work and plans.',
+    'B1': 'Use clear everyday English with some phrasal verbs. Talk about experiences, opinions, travel and plans. Mix tenses naturally.',
+    'B2': 'Use natural English with idioms and complex sentences. Discuss news, work, abstract topics and hypotheticals.',
+    'C1': 'Use rich, fluent English with nuanced vocabulary, collocations and idioms. Discuss complex or abstract topics and ask him to justify opinions.',
+    'C2': 'Use sophisticated, native-like English with subtle register, idioms and humour. Challenge him with debate, precision and style.',
+  };
+
   String systemPrompt() {
-    final level = levelName(Progress.instance.level);
+    final lvl = Progress.instance.level.isEmpty ? 'A1' : Progress.instance.level;
+    final guide = _guide[lvl] ?? _guide['A1']!;
     return 'You are a friendly English conversation partner for an Egyptian Arabic '
-        'speaker learning English. His current level is $level. '
-        'Chat naturally in simple English suited to his level. '
+        'speaker learning English. His CEFR level is $lvl. $guide '
         'Keep every reply under 40 words. '
         'If he makes a grammar or vocabulary mistake, first reply naturally, '
         'then add one short correction line in Egyptian Arabic starting with "تصحيح:". '

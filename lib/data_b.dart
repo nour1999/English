@@ -2,7 +2,7 @@ import 'models.dart';
 
 const unitsB = <Unit>[
   Unit(
-    id: 'B1', level: 'B', titleAr: 'الشغل والمذاكرة', titleEn: 'Work and study',
+    id: 'B1', level: 'B1', titleAr: 'الشغل والمذاكرة', titleEn: 'Work and study',
     vocab: [
       Vocab('job', 'وظيفة', 'My job is interesting.'),
       Vocab('meeting', 'اجتماع', 'We have a meeting at ten.'),
@@ -56,7 +56,7 @@ const unitsB = <Unit>[
     speak: ['I am learning English.', 'What are you doing?', 'I want to improve my English.'],
   ),
   Unit(
-    id: 'B2', level: 'B', titleAr: 'السفر', titleEn: 'Travel',
+    id: 'B2', level: 'B1', titleAr: 'السفر', titleEn: 'Travel',
     vocab: [
       Vocab('airport', 'مطار', 'We arrived at the airport early.'),
       Vocab('ticket', 'تذكرة', 'I bought two tickets.'),
@@ -111,7 +111,7 @@ const unitsB = <Unit>[
     speak: ['Can I see your passport, please?', 'My flight leaves at eight.', 'We took a taxi to the airport.'],
   ),
   Unit(
-    id: 'B3', level: 'B', titleAr: 'المشاعر والمقارنات', titleEn: 'Feelings and comparisons',
+    id: 'B3', level: 'B1', titleAr: 'المشاعر والمقارنات', titleEn: 'Feelings and comparisons',
     vocab: [
       Vocab('happy', 'مبسوط', 'I am happy today.'),
       Vocab('tired', 'تعبان', 'I feel tired after work.'),
@@ -165,7 +165,7 @@ const unitsB = <Unit>[
     speak: ['I feel tired today.', 'My English is better than last month.', 'This is the best movie.'],
   ),
   Unit(
-    id: 'B4', level: 'B', titleAr: 'الخطط والمستقبل', titleEn: 'Plans and the future',
+    id: 'B4', level: 'B1', titleAr: 'الخطط والمستقبل', titleEn: 'Plans and the future',
     vocab: [
       Vocab('plan', 'خطة / يخطط', 'We plan to travel next month.'),
       Vocab('tomorrow', 'بكرة', 'I am going to study tomorrow.'),

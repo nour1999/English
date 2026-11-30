@@ -40,8 +40,25 @@ bool isCorrect(Q q, String given) {
   return options.any((a) => norm(a) == norm(given));
 }
 
+const kLevels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+
+const _levelAr = {
+  'A1': 'مبتدئ',
+  'A2': 'أساسي',
+  'B1': 'متوسط',
+  'B2': 'فوق المتوسط',
+  'C1': 'متقدم',
+  'C2': 'إتقان',
+};
+
+/// Display name such as "B1 · متوسط". Old saved values (A/B/C) are migrated on load.
 String levelName(String level) =>
-    level == 'C' ? 'متقدم' : level == 'B' ? 'متوسط' : 'مبتدئ';
+    _levelAr.containsKey(level) ? '\u2066$level\u2069 · ${_levelAr[level]}' : 'مبتدئ';
+
+String levelAr(String level) => _levelAr[level] ?? 'مبتدئ';
+
+String migrateLevel(String l) =>
+    l == 'A' ? 'A1' : l == 'B' ? 'B1' : l == 'C' ? 'B2' : l;
 
 class Progress extends ChangeNotifier {
   static const _key = 'nour_eng_v1';
@@ -63,7 +80,7 @@ class Progress extends ChangeNotifier {
     final raw = prefs.getString(_key);
     if (raw != null) {
       final d = jsonDecode(raw) as Map<String, dynamic>;
-      level = d['level'] ?? '';
+      level = migrateLevel((d['level'] ?? '') as String);
       assessed = d['assessed'] ?? false;
       done = Set<String>.from(d['done'] ?? []);
       mistakes = List<String>.from(d['mistakes'] ?? []);

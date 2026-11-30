@@ -2,7 +2,7 @@ import 'models.dart';
 
 const unitsA = <Unit>[
   Unit(
-    id: 'A1', level: 'A', titleAr: 'التحيات والتعريف بنفسك', titleEn: 'Greetings and introductions',
+    id: 'A1', level: 'A1', titleAr: 'التحيات والتعريف بنفسك', titleEn: 'Greetings and introductions',
     vocab: [
       Vocab('hello', 'مرحبًا', 'Hello, my name is Nour.'),
       Vocab('name', 'اسم', 'What is your name?'),
@@ -56,7 +56,7 @@ const unitsA = <Unit>[
     speak: ['Nice to meet you.', 'I am from Egypt.', 'I live in Alexandria.'],
   ),
   Unit(
-    id: 'A2', level: 'A', titleAr: 'يومك وروتينك', titleEn: 'Daily routine',
+    id: 'A2', level: 'A1', titleAr: 'يومك وروتينك', titleEn: 'Daily routine',
     vocab: [
       Vocab('wake up', 'يصحى', 'I wake up at seven.'),
       Vocab('breakfast', 'الفطار', 'I eat breakfast at eight.'),
@@ -110,7 +110,7 @@ const unitsA = <Unit>[
     speak: ['I wake up at seven.', 'I go to work by bus.', 'I drink tea in the morning.'],
   ),
   Unit(
-    id: 'A3', level: 'A', titleAr: 'الأماكن والاتجاهات', titleEn: 'Places and directions',
+    id: 'A3', level: 'A2', titleAr: 'الأماكن والاتجاهات', titleEn: 'Places and directions',
     vocab: [
       Vocab('street', 'شارع', 'Our street is quiet.'),
       Vocab('bank', 'بنك', 'The bank is next to the pharmacy.'),
@@ -165,7 +165,7 @@ const unitsA = <Unit>[
     speak: ['Is there a bank near here?', 'Turn left at the corner.', 'Go straight for two minutes.'],
   ),
   Unit(
-    id: 'A4', level: 'A', titleAr: 'اللي حصل إمبارح', titleEn: 'The past',
+    id: 'A4', level: 'A2', titleAr: 'اللي حصل إمبارح', titleEn: 'The past',
     vocab: [
       Vocab('yesterday', 'إمبارح', 'I visited my family yesterday.'),
       Vocab('visit', 'يزور', 'We visited grandma last week.'),

@@ -19,11 +19,11 @@ const assessmentQs = <Q>[
   Q(id: 'as12', type: 'mcq', promptAr: '"to beat around the bush" معناها:', choices: ['يتكلم بلف ودوران', 'يضرب الشجرة', 'يحل المشكلة بسرعة'], answer: 'يتكلم بلف ودوران', why: 'يعني يتكلم كتير من غير ما يدخل في الموضوع.'),
 ];
 
-/// Returns 'A', 'B' or 'C' from the 12 answers (true = correct).
+/// Returns a CEFR level (A1, B1 or B2 for now) from the 12 answers (true = correct).
 String levelFromAnswers(List<bool> correct) {
   int band(int from) => correct.sublist(from, from + 4).where((c) => c).length;
   final hard = band(8), mid = band(4);
-  if (hard >= 3 && mid >= 2) return 'C';
-  if (mid >= 3) return 'B';
-  return 'A';
+  if (hard >= 3 && mid >= 2) return 'B2';
+  if (mid >= 3) return 'B1';
+  return 'A1';
 }

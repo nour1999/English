@@ -5,12 +5,14 @@ import 'data_a.dart';
 import 'data_b.dart';
 import 'data_c.dart';
 import 'data_assess.dart';
+import 'data_new.dart';
 import 'screens_unit.dart';
 import 'screens_quiz.dart';
 import 'screens_extra.dart';
 import 'screens_ai.dart';
+import 'screens_levels.dart';
 
-final units = <Unit>[...unitsA, ...unitsB, ...unitsC];
+final units = <Unit>[...unitsA, ...unitsB, ...unitsC, ...unitsNew];
 
 final allQ = <String, Q>{
   for (final q in assessmentQs) q.id: q,
@@ -22,8 +24,8 @@ final allQ = <String, Q>{
 };
 
 Unit? nextUnit(Progress p) {
-  final order = ['A', 'B', 'C'];
-  final start = order.indexOf(p.level.isEmpty ? 'A' : p.level);
+  final order = kLevels;
+  final start = order.indexOf(p.level.isEmpty ? 'A1' : p.level);
   for (var i = start; i < order.length; i++) {
     for (final u in units.where((u) => u.level == order[i])) {
       if (!p.done.contains(u.id)) return u;
@@ -226,32 +228,62 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       );
 
-  String _lvlName(String l) => l == 'A' ? 'مبتدئ' : l == 'B' ? 'متوسط' : 'متقدم';
+  String? _shown; // level currently shown in the lessons section
 
-  // The user's own level is shown in full as one list; the other levels sit
-  // below as collapsed groups so they stay reachable.
   Widget _lessonsBody(Progress p) {
-    final mine = p.level.isEmpty ? 'A' : p.level;
-    final others = ['A', 'B', 'C'].where((l) => l != mine);
+    final mine = p.level.isEmpty ? 'A1' : p.level;
+    final lvl = _shown ?? mine;
+    final us = units.where((u) => u.level == lvl).toList();
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        Padding(
-          padding: const EdgeInsets.only(bottom: 4),
-          child: Text('مستواك: ${_lvlName(mine)}',
-              style: const TextStyle(
-                  fontSize: 16, fontWeight: FontWeight.w700, color: ink)),
+        SizedBox(
+          height: 44,
+          child: ListView(scrollDirection: Axis.horizontal, children: [
+            for (final l in kLevels)
+              Padding(
+                padding: const EdgeInsetsDirectional.only(end: 8),
+                child: ChoiceChip(
+                  label: Text(l),
+                  selected: l == lvl,
+                  onSelected: (_) => setState(() => _shown = l),
+                ),
+              ),
+          ]),
         ),
-        for (final u in units.where((u) => u.level == mine)) _unitCard(p, u),
-        const SizedBox(height: 12),
-        for (final l in others)
-          Card(
-            child: ExpansionTile(
-              title: Text('مستوى ${_lvlName(l)}',
-                  style: const TextStyle(fontWeight: FontWeight.w700)),
-              children: [for (final u in units.where((u) => u.level == l)) _unitCard(p, u)],
+        const SizedBox(height: 8),
+        Text(levelName(lvl) + (lvl == mine ? '  (مستواك)' : ''),
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: ink)),
+        const SizedBox(height: 8),
+        Row(children: [
+          Expanded(
+            child: OutlinedButton.icon(
+              onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+                  builder: (_) => LevelVocabScreen(level: lvl))),
+              icon: const Icon(Icons.translate_rounded),
+              label: const Text('المفردات'),
             ),
           ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: OutlinedButton.icon(
+              onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+                  builder: (_) => LevelGrammarScreen(level: lvl))),
+              icon: const Icon(Icons.rule_rounded),
+              label: const Text('القواعد'),
+            ),
+          ),
+        ]),
+        const SizedBox(height: 8),
+        if (us.isEmpty)
+          const Card(
+            child: Padding(
+              padding: EdgeInsets.all(16),
+              child: Text('دروس المستوى ده لسه بتتكتب وهتظهر في نسخة جاية.'),
+            ),
+          )
+        else
+          for (final u in us) _unitCard(p, u),
       ],
     );
   }

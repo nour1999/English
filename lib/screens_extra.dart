@@ -148,8 +148,8 @@ class _SpeakScreenState extends State<SpeakScreen> {
   List<String> get sentences {
     if (widget.sentences != null) return widget.sentences!;
     final p = Progress.instance;
-    final order = ['A', 'B', 'C'];
-    final max = order.indexOf(p.level.isEmpty ? 'A' : p.level);
+    final order = kLevels;
+    final max = order.indexOf(p.level.isEmpty ? 'A1' : p.level);
     final list = <String>[
       for (var i = 0; i <= max; i++)
         for (final u in units.where((u) => u.level == order[i])) ...u.speak,
