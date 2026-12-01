@@ -53,6 +53,29 @@ class NourEnglishApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: teal, primary: teal),
         appBarTheme: const AppBarTheme(
             backgroundColor: sand, foregroundColor: ink, elevation: 0),
+        cardTheme: CardThemeData(
+          color: Colors.white,
+          elevation: 0,
+          margin: const EdgeInsets.symmetric(vertical: 5),
+          shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(22),
+              side: const BorderSide(color: Color(0xFFE9E1DA))),
+        ),
+        filledButtonTheme: FilledButtonThemeData(
+          style: FilledButton.styleFrom(
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18))),
+        ),
+        outlinedButtonTheme: OutlinedButtonThemeData(
+          style: OutlinedButton.styleFrom(
+              side: const BorderSide(color: Color(0xFFC9DCD3)),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18))),
+        ),
+        chipTheme: ChipThemeData(
+          backgroundColor: Colors.white,
+          selectedColor: const Color(0xFFCFE6DC),
+          side: const BorderSide(color: Color(0xFFE0D8D0)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        ),
       ),
       builder: (ctx, child) =>
           Directionality(textDirection: TextDirection.rtl, child: child!),
@@ -160,33 +183,76 @@ class _HomeScreenState extends State<HomeScreen> {
         break;
       }
     }
+    final mine = p.level.isEmpty ? 'A1' : p.level;
+    final inLevel = units.where((u) => u.level == mine).toList();
+    final doneInLevel = inLevel.where((u) => p.done.contains(u.id)).length;
+    final frac = inLevel.isEmpty ? 0.0 : doneInLevel / inLevel.length;
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        const Text('أهلاً يا نور 👋',
-            style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: ink)),
-        const SizedBox(height: 4),
-        Text('مستواك: ${levelName(p.level)}',
-            style: const TextStyle(fontSize: 15, color: ink)),
+        Container(
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+                begin: Alignment.topRight,
+                end: Alignment.bottomLeft,
+                colors: [Color(0xFF4E8A7A), Color(0xFF7FB5A4)]),
+            borderRadius: BorderRadius.circular(28),
+          ),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            const Text('أهلاً يا نور 👋',
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: Colors.white)),
+            const SizedBox(height: 4),
+            Text('مستواك: ${levelName(p.level)}',
+                style: const TextStyle(fontSize: 15, color: Colors.white)),
+            const SizedBox(height: 14),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: LinearProgressIndicator(
+                value: frac,
+                minHeight: 10,
+                backgroundColor: Colors.white24,
+                valueColor: const AlwaysStoppedAnimation(Colors.white),
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text('\u2066$doneInLevel / ${inLevel.length}\u2069 دروس في مستواك',
+                style: const TextStyle(fontSize: 12, color: Colors.white70)),
+          ]),
+        ),
         const SizedBox(height: 12),
         Row(children: [
           _statChip('🔥 ${p.streak}', 'يوم متواصل'),
           _statChip('\u2066${p.done.length} / ${units.length}\u2069', 'درس مكتمل'),
           _statChip('${p.mistakes.length}', 'خطأ للمراجعة'),
         ]),
-        const SizedBox(height: 16),
+        const SizedBox(height: 12),
         if (next != null)
-          FilledButton.icon(
-            style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(52),
-                textStyle: const TextStyle(
-                    fontSize: 17,
-                    fontFamily: 'Roboto',
-                    fontFamilyFallback: ['NotoNaskh', 'Roboto'])),
-            onPressed: () => Navigator.of(context)
+          InkWell(
+            borderRadius: BorderRadius.circular(22),
+            onTap: () => Navigator.of(context)
                 .push(MaterialPageRoute(builder: (_) => UnitScreen(unit: next))),
-            icon: const Icon(Icons.play_arrow_rounded),
-            label: Text('كمّل: ${next.titleAr}'),
+            child: Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: const Color(0xFFCFE6DC),
+                borderRadius: BorderRadius.circular(22),
+              ),
+              child: Row(children: [
+                const Icon(Icons.play_circle_fill_rounded, color: teal, size: 40),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text('كمّل: ${next.titleAr}',
+                        style: const TextStyle(
+                            fontSize: 17, fontWeight: FontWeight.w700, color: ink)),
+                    Text(next.titleEn,
+                        textDirection: TextDirection.ltr,
+                        style: const TextStyle(fontSize: 13, color: Colors.black54)),
+                  ]),
+                ),
+              ]),
+            ),
           )
         else
           const Card(
@@ -204,11 +270,44 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
         const SizedBox(height: 16),
-        const Text('القائمة الجانبية (☰ فوق) فيها كل الأقسام: الدروس، المراجعة، بنك الكلمات، الكلام، المحادثة، واختبار المستوى.',
-            style: TextStyle(fontSize: 13, color: Colors.black54)),
+        const Text('وصول سريع',
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: ink)),
+        const SizedBox(height: 8),
+        Row(children: [
+          _quickTile(Icons.bookmark_rounded, 'كلمات', () => _push(const VocabBankScreen())),
+          _quickTile(Icons.refresh_rounded, 'مراجعة', () => _push(const ReviewScreen())),
+          _quickTile(Icons.mic_rounded, 'تكلّم', () => _push(const SpeakScreen())),
+          _quickTile(Icons.smart_toy_rounded, 'AI', () => _push(const AiChatScreen())),
+        ]),
       ],
     );
   }
+
+  void _push(Widget screen) =>
+      Navigator.of(context).push(MaterialPageRoute(builder: (_) => screen));
+
+  Widget _quickTile(IconData icon, String label, VoidCallback onTap) => Expanded(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(20),
+            onTap: onTap,
+            child: Container(
+              padding: const EdgeInsets.symmetric(vertical: 14),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: const Color(0xFFE9E1DA)),
+              ),
+              child: Column(children: [
+                Icon(icon, color: teal, size: 26),
+                const SizedBox(height: 6),
+                Text(label, style: const TextStyle(fontSize: 12, color: ink)),
+              ]),
+            ),
+          ),
+        ),
+      );
 
   Widget _unitCard(Progress p, Unit u) => Card(
         child: ListTile(
@@ -304,8 +403,9 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _statChip(String value, String label) => Expanded(
         child: Card(
           margin: const EdgeInsets.symmetric(horizontal: 4),
+          color: const Color(0xFFEAF3EF),
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 10),
+            padding: const EdgeInsets.symmetric(vertical: 12),
             child: Column(children: [
               Text(value,
                   style: const TextStyle(
