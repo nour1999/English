@@ -44,6 +44,17 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos --no-fatal-warnings
       - run: flutter test
+      - name: Render preview screenshots
+        continue-on-error: true
+        run: SHOTS=1 flutter test test/shots_test.dart --update-goldens
+      - name: Publish previews
+        continue-on-error: true
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: preview-${{ github.run_number }}
+          name: UI previews ${{ github.run_number }}
+          prerelease: true
+          files: test/shots/*.png
       - run: flutter build apk --release --target-platform android-arm64
       - uses: actions/upload-artifact@v4
         with:
