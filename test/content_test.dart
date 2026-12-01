@@ -9,8 +9,8 @@ import 'package:nour_english/data_assess.dart';
 void main() {
   final units = <Unit>[...unitsA, ...unitsB, ...unitsC, ...unitsNew];
 
-  test('assessment has 12 questions with valid answers', () {
-    expect(assessmentQs.length, 12);
+  test('assessment has 30 questions with valid answers', () {
+    expect(assessmentQs.length, 30);
     for (final q in assessmentQs) {
       expect(q.type, 'mcq');
       expect(q.choices.length, greaterThanOrEqualTo(2));
@@ -18,9 +18,10 @@ void main() {
           reason: '${q.id} answer not in choices');
     }
     // Band logic sanity.
-    expect(levelFromAnswers(List.filled(12, true)), 'B2');
-    expect(levelFromAnswers(List.filled(12, false)), 'A1');
-    expect(levelFromAnswers([false, false, false, false, true, true, true, true, false, false, false, false]), 'B1');
+    expect(levelFromAnswers(List.filled(30, true)), 'C2');
+    expect(levelFromAnswers(List.filled(30, false)), 'A1');
+    expect(levelFromAnswers([...List.filled(15, true), ...List.filled(15, false)]), 'B1');
+    expect(levelFromAnswers([...List.filled(5, true), ...List.filled(5, false), ...List.filled(20, true)]), 'A1');
   });
 
   test('all question ids are unique across the app', () {

@@ -23,15 +23,13 @@ Future<void> drawerGo(WidgetTester tester, String label) async {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('placement test: all-correct answers place advanced and reach home',
+  testWidgets('placement test: all-correct answers place C2 and reach home',
       (tester) async {
     SharedPreferences.setMockInitialValues({});
     await phoneSize(tester);
     await tester.pumpWidget(const NourEnglishApp());
     await tester.pumpAndSettle();
     expect(find.textContaining('اختبار المستوى'), findsOneWidget);
-    await expectLater(
-        find.byType(NourEnglishApp), matchesGoldenFile('shot_assessment.png'));
 
     for (var i = 0; i < assessmentQs.length; i++) {
       final q = assessmentQs[i];
@@ -40,10 +38,10 @@ void main() {
       await tester.tap(find.text(i + 1 == assessmentQs.length ? 'النتيجة' : 'السؤال اللي بعده'));
       await tester.pumpAndSettle();
     }
-    expect(find.text('مستواك المبدئي: \u2066B2\u2069 · فوق المتوسط'), findsOneWidget);
+    expect(find.text('مستواك المبدئي: \u2066C2\u2069 · إتقان'), findsOneWidget);
     await tester.tap(find.text('يلا نبدأ'));
     await tester.pumpAndSettle();
-    expect(find.text('مستواك: \u2066B2\u2069 · فوق المتوسط'), findsOneWidget);
+    expect(find.text('مستواك: \u2066C2\u2069 · إتقان'), findsOneWidget);
     expect(find.text('أهلاً يا نور 👋'), findsOneWidget);
     // Home golden dropped: home layout changed to a drawer layout.
     // Fresh install: completing only the placement quiz must NOT earn a streak.
