@@ -221,8 +221,16 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
             const SizedBox(height: 6),
-            Text('الدروس المكتملة في هذا المستوى: \u2066$doneInLevel / ${inLevel.length}\u2069',
-                style: const TextStyle(fontSize: 12, color: Colors.white)),
+            Row(children: [
+              const Text('الدروس المكتملة في هذا المستوى:',
+                  style: TextStyle(fontSize: 12, color: Colors.white)),
+              const SizedBox(width: 6),
+              Text('$doneInLevel / ${inLevel.length}',
+                  key: const Key('level_fraction'),
+                  textDirection: TextDirection.ltr,
+                  style: const TextStyle(
+                      fontSize: 12, fontWeight: FontWeight.w700, color: Colors.white)),
+            ]),
           ]),
         ),
         const SizedBox(height: 12),
