@@ -117,7 +117,7 @@ const unitsNewC1 = <Unit>[
       Q(id: 'c1n03q3', type: 'type', promptAr: 'اكتب بالإنجليزي: لوم (r...)', answer: 'reproach', accept: ['reproach'], why: 'لوم = reproach.'),
       Q(id: 'c1n03q4', type: 'listen', promptAr: 'اسمع واختار الكلمة اللي سمعتها:', say: 'apologised', choices: ['apologised', 'apologise', 'apology'], answer: 'apologised', why: 'apologised = اعتذر.'),
       Q(id: 'c1n03q5', type: 'mcq', promptAr: 'You ___ have bought a gift. It wasn\'t necessary.', choices: ['needn\'t', 'shouldn\'t to', 'mustn\'t to'], answer: 'needn\'t', why: 'needn\'t have.'),
-      Q(id: 'c1n03q6', type: 'mcq', promptAr: 'She ___ have missed the bus. She is late.', choices: ['may', 'must to', 'shall'], answer: 'may', why: 'may have + III.'),
+      Q(id: 'c1n03q6', type: 'mcq', promptAr: 'She ___ have missed the bus. She is late.', choices: ['may', 'ought', 'shall'], answer: 'may', why: 'may have + III.'),
     ],
     speak: ['You should have told me.', 'You needn\'t have bought a gift.', 'He can\'t have left already.'],
   ),

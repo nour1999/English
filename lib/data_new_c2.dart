@@ -34,7 +34,7 @@ const unitsNewC2 = <Unit>[
     quiz: [
       Q(id: 'c2n01q1', type: 'mcq', promptAr: 'I suggest that he ___ a doctor.', choices: ['see', 'sees', 'saw'], answer: 'see', why: 'subjunctive: من غير s.'),
       Q(id: 'c2n01q2', type: 'order', promptAr: 'رتّب الكلمات لتكوّن جملة:', choices: ['everyone', 'is', 'be', 'It', 'that', 'essential', 'present'], answer: 'It is essential that everyone be present', why: 'subjunctive.'),
-      Q(id: 'c2n01q3', type: 'type', promptAr: 'اكتب بالإنجليزي: لولا (Were it ... for)', answer: 'not', accept: ['not'], why: 'Were it not for.'),
+      Q(id: 'c2n01q3', type: 'type', promptAr: 'اكتب الكلمة الناقصة: Were it ___ for you, I would have failed. (لولا)', answer: 'not', accept: ['not'], why: 'Were it not for.'),
       Q(id: 'c2n01q4', type: 'listen', promptAr: 'اسمع واختار الكلمة اللي سمعتها:', say: 'recommend', choices: ['recommend', 'demand', 'insist'], answer: 'recommend', why: 'recommend = يوصي.'),
       Q(id: 'c2n01q5', type: 'mcq', promptAr: 'The committee demanded that he ___ immediately.', choices: ['resign', 'resigns', 'resigned'], answer: 'resign', why: 'demand that + base form.'),
       Q(id: 'c2n01q6', type: 'mcq', promptAr: '___ it not for your help, I would have failed.', choices: ['Were', 'Had', 'Was'], answer: 'Were', why: 'Were it not for.'),
@@ -192,7 +192,7 @@ const unitsNewC2 = <Unit>[
     ]),
     writing: Writing('اكتب جملتين بدرجات احتمال.', 'It may well rain. We stand to lose money if we delay.'),
     quiz: [
-      Q(id: 'c2n05q1', type: 'mcq', promptAr: 'He is ___ to win. (أكيد)', choices: ['bound', 'apt', 'likely to be'], answer: 'bound', why: 'be bound to.'),
+      Q(id: 'c2n05q1', type: 'mcq', promptAr: 'He is ___ to win. (أكيد)', choices: ['bound', 'apt', 'able'], answer: 'bound', why: 'be bound to.'),
       Q(id: 'c2n05q2', type: 'order', promptAr: 'رتّب الكلمات لتكوّن جملة:', choices: ['stand', 'to', 'deal', 'great', 'We', 'a', 'lose'], answer: 'We stand to lose a great deal', why: 'stand to.'),
       Q(id: 'c2n05q3', type: 'type', promptAr: 'اكتب بالإنجليزي: غالبًا (may ...)', answer: 'well', accept: ['well'], why: 'may well.'),
       Q(id: 'c2n05q4', type: 'listen', promptAr: 'اسمع واختار الكلمة اللي سمعتها:', say: 'liable', choices: ['liable', 'bound', 'apt'], answer: 'liable', why: 'liable = معرض.'),
