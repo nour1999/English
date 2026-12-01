@@ -246,7 +246,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
           controller: modelField..text = model,
           textDirection: TextDirection.ltr,
           decoration: const InputDecoration(
-            labelText: 'اسم الموديل (لو ظهر إنه مش متاح، اختار اسم موديل متاح لمفتاحك في AI Studio)',
+            labelText: 'اسم الموديل (غيّره لو طلع مش متاح)',
             border: OutlineInputBorder(),
           ),
         ),
