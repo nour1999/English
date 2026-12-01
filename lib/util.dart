@@ -78,7 +78,16 @@ class Progress extends ChangeNotifier {
   Future<void> load() async {
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getString(_key);
-    if (raw != null) {
+    if (raw == null) {
+      level = '';
+      assessed = false;
+      done = {};
+      mistakes = [];
+      saved = {};
+      streak = 0;
+      lastDay = '';
+      best = {};
+    } else {
       final d = jsonDecode(raw) as Map<String, dynamic>;
       level = migrateLevel((d['level'] ?? '') as String);
       assessed = d['assessed'] ?? false;

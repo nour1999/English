@@ -200,8 +200,12 @@ class _HomeScreenState extends State<HomeScreen> {
             borderRadius: BorderRadius.circular(28),
           ),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Text('أهلاً يا نور 👋',
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: Colors.white)),
+            const Row(children: [
+              Text('أهلاً يا نور',
+                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: Colors.white)),
+              SizedBox(width: 8),
+              Icon(Icons.waving_hand_rounded, color: Colors.white, size: 22),
+            ]),
             const SizedBox(height: 4),
             Text('مستواك: ${levelName(p.level)}',
                 style: const TextStyle(fontSize: 15, color: Colors.white)),
@@ -211,18 +215,19 @@ class _HomeScreenState extends State<HomeScreen> {
               child: LinearProgressIndicator(
                 value: frac,
                 minHeight: 10,
-                backgroundColor: Colors.white24,
+                key: const Key('level_progress'),
+                backgroundColor: const Color(0x55103A30),
                 valueColor: const AlwaysStoppedAnimation(Colors.white),
               ),
             ),
             const SizedBox(height: 6),
-            Text('\u2066$doneInLevel / ${inLevel.length}\u2069 دروس في مستواك',
-                style: const TextStyle(fontSize: 12, color: Colors.white70)),
+            Text('أنهيت \u2066$doneInLevel\u2069 من \u2066${inLevel.length}\u2069 دروس في هذا المستوى',
+                style: const TextStyle(fontSize: 12, color: Colors.white)),
           ]),
         ),
         const SizedBox(height: 12),
         Row(children: [
-          _statChip('🔥 ${p.streak}', 'يوم متواصل'),
+          _statChip('${p.streak}', 'يوم متواصل', icon: Icons.local_fire_department_rounded, valueKey: const Key('streak')),
           _statChip('\u2066${p.done.length} / ${units.length}\u2069', 'درس مكتمل'),
           _statChip('${p.mistakes.length}', 'خطأ للمراجعة'),
         ]),
@@ -336,20 +341,14 @@ class _HomeScreenState extends State<HomeScreen> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        SizedBox(
-          height: 44,
-          child: ListView(scrollDirection: Axis.horizontal, children: [
-            for (final l in kLevels)
-              Padding(
-                padding: const EdgeInsetsDirectional.only(end: 8),
-                child: ChoiceChip(
-                  label: Text(l),
-                  selected: l == lvl,
-                  onSelected: (_) => setState(() => _shown = l),
-                ),
-              ),
-          ]),
-        ),
+        Wrap(spacing: 8, runSpacing: 4, children: [
+          for (final l in kLevels)
+            ChoiceChip(
+              label: Text(l),
+              selected: l == lvl,
+              onSelected: (_) => setState(() => _shown = l),
+            ),
+        ]),
         const SizedBox(height: 8),
         Text(levelName(lvl) + (lvl == mine ? '  (مستواك)' : ''),
             style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: ink)),
@@ -400,16 +399,21 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _statChip(String value, String label) => Expanded(
+  Widget _statChip(String value, String label, {IconData? icon, Key? valueKey}) => Expanded(
         child: Card(
           margin: const EdgeInsets.symmetric(horizontal: 4),
           color: const Color(0xFFEAF3EF),
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 12),
             child: Column(children: [
-              Text(value,
-                  style: const TextStyle(
-                      fontSize: 18, fontWeight: FontWeight.w700, color: ink)),
+              Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                if (icon != null) Icon(icon, size: 20, color: const Color(0xFFD9822B)),
+                if (icon != null) const SizedBox(width: 4),
+                Text(value,
+                    key: valueKey,
+                    style: const TextStyle(
+                        fontSize: 18, fontWeight: FontWeight.w700, color: ink)),
+              ]),
               Text(label, style: const TextStyle(fontSize: 11, color: Colors.black54)),
             ]),
           ),
