@@ -46,7 +46,7 @@ jobs:
       - run: flutter test
       - name: Render preview screenshots
         continue-on-error: true
-        run: SHOTS=1 flutter test test/shots_test.dart --update-goldens
+        run: SHOTS=1 flutter test test/shots_test.dart test/app_test.dart test/ai_test.dart --update-goldens
       - name: Publish previews
         continue-on-error: true
         uses: softprops/action-gh-release@v2
