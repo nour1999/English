@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// test/shots/. Normal runs compare against the inspected baselines in
 /// test/goldens/. Names in [pendingBaseline] have no inspected baseline yet
 /// and are only rendered, not compared.
-const pendingBaseline = <String>{'ai_setup'};
+const pendingBaseline = <String>{};
 
 bool get previewMode => Platform.environment['SHOTS'] == '1';
 
