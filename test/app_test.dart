@@ -39,7 +39,7 @@ void main() {
       await tester.tap(find.text(i + 1 == assessmentQs.length ? 'النتيجة' : 'السؤال اللي بعده'));
       await tester.pumpAndSettle();
     }
-    expect(find.text('مستواك المبدئي: \u2066C2\u2069 · إتقان'), findsOneWidget);
+    expect(find.text('نقطة بداية تقريبية للتدريب: \u2066C2\u2069 · إتقان'), findsOneWidget);
     await tester.tap(find.text('يلا نبدأ'));
     await tester.pumpAndSettle();
     expect(find.text('مستواك: \u2066C2\u2069 · إتقان'), findsOneWidget);
