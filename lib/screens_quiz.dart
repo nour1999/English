@@ -27,10 +27,10 @@ class _AssessmentScreenState extends State<AssessmentScreen> {
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               const Text('خلصنا الاختبار 🎉', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
               const SizedBox(height: 12),
-              Text('مستواك المبدئي: ${levelName(level)}',
+              Text('نقطة بداية تقريبية للتدريب: ${levelName(level)}',
                   style: const TextStyle(fontSize: 19, color: teal, fontWeight: FontWeight.w700)),
               const SizedBox(height: 8),
-              const Text('هنبدأ من دروس المستوى ده، ولو حسيت إنها سهلة أو صعبة تقدر تعيد الاختبار أو تفتح أي مستوى تاني.',
+              const Text('ده اختبار قصير (٣٠ سؤال) بيدّيك نقطة بداية تقريبية بس، مش شهادة ولا تقييم رسمي لمستوى CEFR. لو الدروس حسيتها سهلة أو صعبة افتح أي مستوى تاني أو أعد الاختبار.',
                   textAlign: TextAlign.center, style: TextStyle(height: 1.6)),
               const SizedBox(height: 20),
               FilledButton(
@@ -190,9 +190,9 @@ class _QuizScreenState extends State<QuizScreen> {
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(lastCorrect ? 'صح ✅' : 'غلط — الإجابة: ${q.answer}',
+                Text(lastCorrect ? 'صح ✅' : 'غلط — الإجابة: ${isoLtr(q.answer)}',
                     style: TextStyle(color: lastCorrect ? teal : wrong, fontWeight: FontWeight.w700)),
-                if (q.why.isNotEmpty) Text(q.why, style: const TextStyle(fontSize: 13)),
+                if (q.why.isNotEmpty) Text(isoLtr(q.why), style: const TextStyle(fontSize: 13)),
               ]),
             ),
           const SizedBox(height: 8),

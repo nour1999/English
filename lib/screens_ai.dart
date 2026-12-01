@@ -148,6 +148,11 @@ class _AiChatScreenState extends State<AiChatScreen> {
               me: false,
               text: 'وصلت لحد الاستخدام المجاني مؤقتًا. استنى دقيقة أو جرب بكرة، الحد بيتجدد لوحده. 🕐'
             )));
+      } else if (res.statusCode == 404) {
+        setState(() => msgs.add((
+              me: false,
+              text: 'الموديل ده مش متاح لمفتاحك. غيّر اسم الموديل من الإعدادات لموديل متاح في خطتك المجانية، ومتفعّلش أي دفع. ⚙️'
+            )));
       } else if (res.statusCode == 400 || res.statusCode == 403) {
         setState(() => msgs.add((
               me: false,
@@ -212,8 +217,9 @@ class _AiChatScreenState extends State<AiChatScreen> {
             style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
         const SizedBox(height: 10),
         const Text(
-            'المحادثة الذكية بتشتغل بمفتاح مجاني بتعمله انت من حساب جوجل بتاعك. '
-            'المفتاح بيتخزن على موبايلك بس في مخزن آمن، ومش بيتبعت لأي حد غير جوجل وقت المحادثة.',
+            'المحادثة الذكية بتشتغل بمفتاح API بتعمله انت من حساب جوجل بتاعك. '
+            'التطبيق بيحفظ المفتاح في التخزين الآمن بتاع الموبايل وبيبعته لجوجل بس مع طلبات المحادثة. '
+            'لو جوجل طلبت منك تفعيل فواتير أو دفع في أي خطوة، وقّف ومتفعّلش حاجة، واستخدم المحادثة لما يتوفر مفتاح مجاني.',
             style: TextStyle(height: 1.7)),
         const SizedBox(height: 10),
         const Text('1) افتح موقع Google AI Studio: aistudio.google.com\n'
@@ -222,7 +228,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
             style: TextStyle(height: 1.8)),
         const SizedBox(height: 6),
         const Text(
-            'الخطة المجانية من جوجل ممكن تستخدم محتوى المحادثات لتحسين منتجاتها، فبلاش تكتب معلومات شخصية حساسة هنا.',
+            'شروط جوجل (حسب الخطة اللي عندك) ممكن تسمح باستخدام محتوى المحادثات لتحسين منتجاتها، فبلاش تكتب معلومات شخصية حساسة هنا.',
             style: TextStyle(height: 1.7, color: Colors.black54, fontSize: 13)),
         const SizedBox(height: 14),
         TextField(
@@ -240,7 +246,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
           controller: modelField..text = model,
           textDirection: TextDirection.ltr,
           decoration: const InputDecoration(
-            labelText: 'اسم الموديل (سيبه زي ما هو لو مش متأكد)',
+            labelText: 'اسم الموديل (لو ظهر إنه مش متاح، اختار اسم موديل متاح لمفتاحك في AI Studio)',
             border: OutlineInputBorder(),
           ),
         ),

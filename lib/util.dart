@@ -204,3 +204,10 @@ Widget mixedText(String s, {double size = 17, bool bold = false, Color color = i
     }).toList(),
   );
 }
+
+
+/// Wraps runs of Latin text in left-to-right isolates so English words and
+/// phrases keep their order inside Arabic sentences.
+final _latinRun = RegExp(r"[A-Za-z][A-Za-z0-9'\u2019\-/]*(?: [A-Za-z0-9'\u2019\-/]+)*");
+String isoLtr(String s) =>
+    s.replaceAllMapped(_latinRun, (m) => '\u2066${m[0]}\u2069');

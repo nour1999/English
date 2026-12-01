@@ -252,13 +252,13 @@ class _InlineMcqState extends State<InlineMcq> {
           if (checked) ...[
             const SizedBox(height: 6),
             Text(
-              norm(picked!) == norm(q.answer) ? 'صح ✅' : 'غلط — الإجابة: ${q.answer}',
+              norm(picked!) == norm(q.answer) ? 'صح ✅' : 'غلط — الإجابة: ${isoLtr(q.answer)}',
               style: TextStyle(
                   color: norm(picked!) == norm(q.answer) ? teal : wrong,
                   fontWeight: FontWeight.w700),
             ),
             if (q.why.isNotEmpty)
-              Text(q.why, style: const TextStyle(fontSize: 13, color: Colors.black87)),
+              Text(isoLtr(q.why), style: const TextStyle(fontSize: 13, color: Colors.black87)),
           ],
         ]),
       ),
