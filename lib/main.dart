@@ -221,7 +221,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
             const SizedBox(height: 6),
-            Text('أنهيت \u2066$doneInLevel\u2069 من \u2066${inLevel.length}\u2069 دروس في هذا المستوى',
+            Text('الدروس المكتملة في هذا المستوى: \u2066$doneInLevel / ${inLevel.length}\u2069',
                 style: const TextStyle(fontSize: 12, color: Colors.white)),
           ]),
         ),
