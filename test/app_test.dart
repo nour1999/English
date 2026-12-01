@@ -89,8 +89,7 @@ void main() {
     await tester.tap(find.text('am').first);
     await tester.pumpAndSettle();
     expect(find.text('صح ✅'), findsOneWidget);
-    await expectLater(
-        find.byType(NourEnglishApp), matchesGoldenFile('shot_quiz_correct.png'));
+    // Visual baseline: see CI preview renders (shots_test).
 
     // Answer question 2 wrong and verify the mistake is recorded.
     await tester.tap(find.text('التالي'));
@@ -122,8 +121,7 @@ void main() {
     await drawerGo(tester, 'بنك الكلمات');
     await tester.pumpAndSettle();
     expect(find.textContaining('كلماتك المحفوظة (1)'), findsOneWidget);
-    await expectLater(
-        find.byType(NourEnglishApp), matchesGoldenFile('shot_bank.png'));
+    // Visual baseline: see CI preview renders (shots_test).
     await tester.pageBack();
     await tester.pumpAndSettle();
 
