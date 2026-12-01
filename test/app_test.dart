@@ -42,10 +42,10 @@ void main() {
     await tester.tap(find.text('يلا نبدأ'));
     await tester.pumpAndSettle();
     expect(find.text('مستواك: \u2066C2\u2069 · إتقان'), findsOneWidget);
-    expect(find.text('أهلاً يا نور 👋'), findsOneWidget);
+    expect(find.text('أهلاً يا نور'), findsOneWidget);
     // Home golden dropped: home layout changed to a drawer layout.
     // Fresh install: completing only the placement quiz must NOT earn a streak.
-    expect(find.text('🔥 0'), findsOneWidget);
+    expect(tester.widget<Text>(find.byKey(const Key('streak'))).data, '0');
   });
 
   testWidgets('unit screen shows all sections and quiz gives instant feedback',
@@ -59,7 +59,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('مستواك: \u2066A1\u2069 · مبتدئ'), findsOneWidget);
     // Streak is zero before any completed activity.
-    expect(find.text('🔥 0'), findsOneWidget);
+    expect(tester.widget<Text>(find.byKey(const Key('streak'))).data, '0');
 
     await drawerGo(tester, 'الدروس');
     await tester.tap(find.text('التحيات والتعريف بنفسك').first);
@@ -109,7 +109,7 @@ void main() {
     await tester.pumpWidget(const NourEnglishApp());
     await tester.pumpAndSettle();
     expect(find.text('مستواك: \u2066B1\u2069 · متوسط'), findsOneWidget);
-    expect(find.text('🔥 2'), findsOneWidget);
+    expect(tester.widget<Text>(find.byKey(const Key('streak'))).data, '2');
     expect(find.text('1'), findsWidgets); // one mistake
 
     await drawerGo(tester, 'المراجعة');

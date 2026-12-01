@@ -33,7 +33,7 @@ void main() {
     await _phone(tester);
     await tester.pumpWidget(const NourEnglishApp());
     await tester.pumpAndSettle();
-    await expectLater(find.byType(NourEnglishApp), matchesGoldenFile('shots/home.png'));
+    await expectLater(find.byType(NourEnglishApp), matchesGoldenFile('shots/home_fixture.png'));
 
     tester.state<ScaffoldState>(find.byType(Scaffold).first).openDrawer();
     await tester.pumpAndSettle();
@@ -51,6 +51,17 @@ void main() {
     await tester.tap(find.text('التحيات والتعريف بنفسك').first);
     await tester.pumpAndSettle();
     await expectLater(find.byType(NourEnglishApp), matchesGoldenFile('shots/unit.png'));
+  }, skip: _skip);
+
+  testWidgets('shots fresh install home', (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'nour_eng_v1':
+          '{"level":"A1","assessed":true,"done":[],"mistakes":[],"saved":[],"streak":0,"lastDay":"","best":{}}'
+    });
+    await _phone(tester);
+    await tester.pumpWidget(const NourEnglishApp());
+    await tester.pumpAndSettle();
+    await expectLater(find.byType(NourEnglishApp), matchesGoldenFile('shots/home_fresh.png'));
   }, skip: _skip);
 
   testWidgets('shots assessment', (tester) async {
