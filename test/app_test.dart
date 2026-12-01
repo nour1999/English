@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:nour_english/main.dart';
+import 'golden_util.dart';
 import 'package:nour_english/data_assess.dart';
 
 Future<void> phoneSize(WidgetTester tester) async {
@@ -89,7 +90,7 @@ void main() {
     await tester.tap(find.text('am').first);
     await tester.pumpAndSettle();
     expect(find.text('صح ✅'), findsOneWidget);
-    // Visual baseline: see CI preview renders (shots_test).
+    await shot(tester, find.byType(NourEnglishApp), 'quiz_correct');
 
     // Answer question 2 wrong and verify the mistake is recorded.
     await tester.tap(find.text('التالي'));
@@ -121,7 +122,7 @@ void main() {
     await drawerGo(tester, 'بنك الكلمات');
     await tester.pumpAndSettle();
     expect(find.textContaining('كلماتك المحفوظة (1)'), findsOneWidget);
-    // Visual baseline: see CI preview renders (shots_test).
+    await shot(tester, find.byType(NourEnglishApp), 'bank');
     await tester.pageBack();
     await tester.pumpAndSettle();
 
